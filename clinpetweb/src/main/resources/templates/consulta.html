@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Cadastro de Consulta</title>
+<meta charset="UTF-8">
+
+</head>
+
+
+<body>
+
+
+<h1>Cadastro de Consulta</h1>
+
+
+
+<form action="/salvarConsulta" method="post" th:object="${consulta}">
+
+
+<input type="hidden" th:field="*{id}">
+
+
+
+<label>Médico:</label>
+<input type="text" th:field="*{nomeMedico}">
+
+
+<br><br>
+
+
+<label>Pet:</label>
+<input type="text" th:field="*{nomePet}">
+
+
+<br><br>
+
+
+<label>Tutor:</label>
+<input type="text" th:field="*{nomeTutor}">
+
+
+<br><br>
+
+
+<label>Data:</label>
+<input type="date" th:field="*{dataConsulta}">
+
+
+<br><br>
+
+
+<label>Hora:</label>
+<input type="time" th:field="*{horaConsulta}">
+
+
+<br><br>
+
+
+<label>Observações:</label>
+<input type="text" th:field="*{observacoes}">
+
+
+<br><br>
+
+
+<button type="submit">
+
+Salvar Consulta
+
+</button>
+
+
+</form>
+
+
+<br>
+
+
+<a href="/listarConsultas">
+Voltar
+</a>
+
+
+</body>
+
+</html>

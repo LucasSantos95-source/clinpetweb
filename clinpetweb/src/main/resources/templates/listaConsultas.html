@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<title>Consultas</title>
+<meta charset="UTF-8">
+
+</head>
+
+
+<body>
+
+
+<h1>Consultas Agendadas</h1>
+
+
+
+<table border="1">
+
+
+<tr>
+
+<th>Médico</th>
+<th>Pet</th>
+<th>Tutor</th>
+<th>Data</th>
+<th>Hora</th>
+<th>Observações</th>
+<th>Ações</th>
+
+</tr>
+
+
+
+<tr th:each="consulta : ${consultas}">
+
+
+<td th:text="${consulta.nomeMedico}"></td>
+
+<td th:text="${consulta.nomePet}"></td>
+
+<td th:text="${consulta.nomeTutor}"></td>
+
+<td th:text="${consulta.dataConsulta}"></td>
+
+<td th:text="${consulta.horaConsulta}"></td>
+
+<td th:text="${consulta.observacoes}"></td>
+
+
+
+<td>
+
+
+<a th:href="@{/editarConsulta/{id}(id=${consulta.id})}">
+Editar
+</a>
+
+
+<br>
+
+
+<a th:href="@{/excluirConsulta/{id}(id=${consulta.id})}">
+Excluir
+</a>
+
+
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+<br>
+
+
+<a href="/">
+Voltar
+</a>
+
+
+</body>
+
+</html>
